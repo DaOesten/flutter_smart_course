@@ -1,18 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
-import 'src/pages/home_page.dart';
+import 'src/pages/todo_list_page.dart';
+import 'src/providers/task_provider.dart';
 import 'src/theme/theme.dart';
 
 void main() => runApp(MyApp());
 
 class MyApp extends StatelessWidget {
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      theme: AppTheme.lightTheme,
-      home: HomePage(),
-      debugShowCheckedModeBanner: false,
+    return ChangeNotifierProvider(
+      create: (context) => TaskProvider(),
+      child: MaterialApp(
+        theme: AppTheme.lightTheme,
+        home: TodoListPage(),
+        debugShowCheckedModeBanner: false,
+      ),
     );
   }
 }
